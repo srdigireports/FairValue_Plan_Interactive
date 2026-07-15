@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google Ads Plan — Fair Value Homebuyers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#E6EBEE;
+  --paper-2:#F3F6F8;
+  --ink:#14232E;
+  --ink-soft:#4A6070;
+  --line:#B9C7D0;
+  --survey:#2E7D9E;
+  --pass:#0B6E5A;
+  --block:#9E3A2A;
+  --gold:#8A6A1F;
+  --white:#FFFFFF;
+  --shadow:0 1px 0 rgba(20,35,46,.06), 0 12px 32px -18px rgba(20,35,46,.45);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);
+  background-image:
+    linear-gradient(rgba(46,125,158,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(46,125,158,.055) 1px, transparent 1px);
+  background-size:28px 28px;
+  color:var(--ink);
+  font-family:'IBM Plex Sans',system-ui,sans-serif;
+  font-size:16px;
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+/* ---------- masthead ---------- */
+.mast{padding:64px 0 40px;border-bottom:2px solid var(--ink)}
+.stamp{
+  display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;
+  letter-spacing:.22em;color:var(--block);border:2px solid var(--block);
+  padding:6px 14px;transform:rotate(-1.5deg);margin-bottom:22px;
+}
+h1{font-family:'Zilla Slab',serif;font-weight:600;font-size:clamp(34px,5.2vw,58px);line-height:1.04;letter-spacing:-.015em}
+.sub{font-size:18px;color:var(--ink-soft);margin-top:14px;max-width:60ch}
+.byline{
+  margin-top:26px;font-family:'IBM Plex Mono',monospace;font-size:12.5px;
+  letter-spacing:.08em;color:var(--ink-soft);text-transform:uppercase;
+}
+
+/* ---------- section scaffold ---------- */
+section{padding:60px 0;border-bottom:1px solid var(--line)}
+.eyebrow{
+  font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:600;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--survey);margin-bottom:12px;
+  display:flex;align-items:center;gap:12px;
+}
+.eyebrow::after{content:"";flex:1;height:1px;background:var(--line)}
+h2{font-family:'Zilla Slab',serif;font-weight:600;font-size:clamp(25px,3.2vw,34px);line-height:1.16;letter-spacing:-.01em;margin-bottom:16px}
+h3{font-family:'Zilla Slab',serif;font-weight:600;font-size:19px;margin:26px 0 10px}
+p{max-width:74ch;margin-bottom:14px}
+p.lead{font-size:18.5px;color:var(--ink-soft)}
+strong{font-weight:600}
+.mono{font-family:'IBM Plex Mono',monospace;font-size:.92em}
+.q{font-family:'IBM Plex Mono',monospace;background:var(--white);border:1px solid var(--line);padding:1px 7px;font-size:.88em;white-space:nowrap}
+
+/* ---------- router (signature) ---------- */
+.router{
+  background:var(--white);border:2px solid var(--ink);box-shadow:var(--shadow);
+  margin:28px 0 8px;
+}
+.router-head{
+  padding:16px 22px;border-bottom:1px solid var(--line);
+  display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
+}
+.router-title{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft)}
+.burn{
+  font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--block);opacity:0;transition:opacity .3s;
+}
+.burn.on{opacity:1}
+.router-body{padding:22px}
+.field-row{display:grid;grid-template-columns:1fr auto;gap:10px;margin-bottom:18px}
+@media(max-width:640px){.field-row{grid-template-columns:1fr}}
+#query{
+  font-family:'IBM Plex Mono',monospace;font-size:16px;padding:13px 15px;
+  border:2px solid var(--ink);background:var(--paper-2);color:var(--ink);width:100%;
+}
+#query:focus{outline:3px solid var(--survey);outline-offset:1px}
+.btn{
+  font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;padding:13px 22px;border:2px solid var(--ink);background:var(--ink);
+  color:var(--white);cursor:pointer;transition:background .15s;
+}
+.btn:hover{background:var(--survey);border-color:var(--survey)}
+.btn:focus-visible{outline:3px solid var(--survey);outline-offset:2px}
+
+.controls{display:flex;gap:26px;flex-wrap:wrap;margin-bottom:20px;padding-bottom:20px;border-bottom:1px dashed var(--line)}
+.ctrl-label{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);display:block;margin-bottom:7px}
+.seg{display:flex;border:1.5px solid var(--ink)}
+.seg button{
+  font-family:'IBM Plex Sans',sans-serif;font-size:13px;padding:7px 13px;border:0;
+  background:var(--white);color:var(--ink-soft);cursor:pointer;border-right:1px solid var(--line);
+}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--white);font-weight:600}
+.seg button:focus-visible{outline:3px solid var(--survey);outline-offset:-3px;position:relative;z-index:1}
+.seg.warn button[aria-pressed="true"]{background:var(--block)}
+
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.chip{
+  font-family:'IBM Plex Mono',monospace;font-size:12px;padding:6px 11px;
+  border:1px solid var(--line);background:var(--paper-2);color:var(--ink-soft);cursor:pointer;
+}
+.chip:hover{border-color:var(--survey);color:var(--survey)}
+.chip:focus-visible{outline:2px solid var(--survey);outline-offset:1px}
+
+/* flow */
+.flow{display:flex;flex-direction:column;gap:0;margin-top:6px}
+.node{
+  border:1.5px solid var(--line);background:var(--paper-2);padding:12px 16px;
+  display:flex;align-items:center;gap:13px;opacity:.32;transition:all .34s ease;
+}
+.node.lit{opacity:1;border-color:var(--ink);background:var(--white)}
+.node.pass{border-color:var(--pass);background:rgba(11,110,90,.06)}
+.node.fail{border-color:var(--block);background:rgba(158,58,42,.06)}
+.node-tag{
+  font-family:'IBM Plex Mono',monospace;font-size:10.5px;font-weight:600;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink-soft);min-width:74px;
+}
+.node.pass .node-tag{color:var(--pass)}
+.node.fail .node-tag{color:var(--block)}
+.node-text{font-size:14.5px;line-height:1.45}
+.node-text b{font-weight:600}
+.conn{width:1.5px;height:14px;background:var(--line);margin-left:34px;transition:background .34s}
+.conn.lit{background:var(--ink)}
+@media(prefers-reduced-motion:reduce){.node,.conn{transition:none}}
+
+.verdict{
+  margin-top:16px;border:2px solid var(--ink);padding:18px 20px;background:var(--paper-2);
+}
+.verdict.pass{border-color:var(--pass);background:rgba(11,110,90,.07)}
+.verdict.fail{border-color:var(--block);background:rgba(158,58,42,.07)}
+.verdict-head{
+  font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;letter-spacing:.14em;
+  text-transform:uppercase;margin-bottom:7px;
+}
+.verdict.pass .verdict-head{color:var(--pass)}
+.verdict.fail .verdict-head{color:var(--block)}
+.verdict p{margin:0;font-size:14.5px;max-width:none}
+
+/* ---------- compare ---------- */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1.5px solid var(--ink);margin:22px 0;background:var(--white)}
+@media(max-width:700px){.cols{grid-template-columns:1fr}}
+.col{padding:20px 22px}
+.col+.col{border-left:1.5px solid var(--ink)}
+@media(max-width:700px){.col+.col{border-left:0;border-top:1.5px solid var(--ink)}}
+.col h4{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--survey);margin-bottom:12px}
+.col dl{font-size:14.5px}
+.col dt{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);margin-top:12px}
+.col dt:first-child{margin-top:0}
+.col dd{margin-top:2px}
+
+/* ---------- campaign cards ---------- */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px}
+@media(max-width:760px){.cards{grid-template-columns:1fr}}
+.card{background:var(--white);border:1.5px solid var(--ink);box-shadow:var(--shadow)}
+.card-head{padding:14px 18px;background:var(--ink);color:var(--white);display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.card-head.absentee{background:var(--survey)}
+.card-name{font-family:'Zilla Slab',serif;font-size:17px;font-weight:600}
+.card-budget{font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600}
+.card-body{padding:16px 18px}
+.card-body dl{font-size:14px}
+.card-body dt{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);margin-top:11px}
+.card-body dt:first-child{margin-top:0}
+.card-body dd{margin-top:1px}
+.kw{font-family:'IBM Plex Mono',monospace;font-size:12.5px;line-height:1.9}
+
+/* ---------- persona ---------- */
+.persona{border-left:3px solid var(--survey);background:var(--white);padding:18px 20px;margin:18px 0;box-shadow:var(--shadow)}
+.persona-name{font-family:'Zilla Slab',serif;font-size:18px;font-weight:600;margin-bottom:8px}
+.persona p{font-size:14.5px;margin-bottom:9px}
+.persona p:last-child{margin-bottom:0}
+.persona .typed{font-family:'IBM Plex Mono',monospace;background:var(--paper-2);border:1px solid var(--line);padding:8px 12px;display:inline-block;font-size:13.5px}
+
+/* ---------- tracking ---------- */
+.track{margin-top:26px;border:1.5px solid var(--ink);background:var(--white)}
+.track-row{display:flex;gap:0;border-bottom:1px solid var(--line);align-items:stretch}
+.track-row:last-child{border-bottom:0}
+.track-num{
+  font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:var(--white);
+  background:var(--ink);padding:16px 0;min-width:52px;text-align:center;flex-shrink:0;
+}
+.track-row.gclid .track-num{background:var(--gold)}
+.track-cell{padding:14px 18px}
+.track-cell b{font-family:'Zilla Slab',serif;font-size:15.5px;font-weight:600;display:block;margin-bottom:2px}
+.track-cell span{font-size:14px;color:var(--ink-soft)}
+.pill{
+  display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;
+  letter-spacing:.08em;background:rgba(138,106,31,.14);color:var(--gold);padding:2px 8px;margin-left:6px;
+}
+
+/* ---------- table ---------- */
+table{width:100%;border-collapse:collapse;margin:20px 0;background:var(--white);border:1.5px solid var(--ink);font-size:14.5px}
+th{background:var(--ink);color:var(--white);text-align:left;padding:10px 14px;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600;font-family:'IBM Plex Mono',monospace;font-size:13px}
+
+/* ---------- asks ---------- */
+ol.asks{list-style:none;counter-reset:a;margin-top:18px}
+ol.asks li{counter-increment:a;padding:12px 0 12px 46px;border-bottom:1px solid var(--line);position:relative;font-size:15px;max-width:80ch}
+ol.asks li:last-child{border-bottom:0}
+ol.asks li::before{
+  content:counter(a,upper-alpha);position:absolute;left:0;top:12px;
+  font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:var(--white);
+  background:var(--ink);width:26px;height:26px;display:grid;place-items:center;
+}
+/* ---------- note ---------- */
+.note{border:2px solid var(--gold);background:rgba(138,106,31,.05);padding:22px 24px;margin-top:26px}
+.note p{font-size:15.5px;margin:0}
+footer{padding:40px 0 60px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-soft);letter-spacing:.05em}
+footer .fine{margin-top:6px;font-size:11px;opacity:.8}
+</style>
+</head>
+<body>
+
+<header class="mast">
+  <div class="wrap">
+    <div class="stamp">PROBATE</div>
+    <h1>Google&nbsp;Ads Plan<br>Fair Value Homebuyers</h1>
+    <p class="sub">A plan for the $7,000, two audiences that behave nothing alike, and a Geo-Intent Split that reaches out-of-state owners without lighting the budget on fire.</p>
+    <div class="byline">Prepared by Sham (Shamsher R.) · Google Ads / Paid Acquisition</div>
+  </div>
+</header>
+
+<!-- ============ ROUTER ============ -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Exhibit A — The mechanic, live</div>
+    <h2>Try to break it</h2>
+    <p class="lead">Type a search. Choose where the searcher is standing. Watch what the account does with them.</p>
+
+    <div class="router">
+      <div class="router-head">
+        <span class="router-title">Query Router</span>
+        <span class="burn" id="burn">⚠ Budget burning</span>
+      </div>
+      <div class="router-body">
+
+        <div class="controls">
+          <div>
+            <span class="ctrl-label" id="l1">Searcher is standing in</span>
+            <div class="seg" role="group" aria-labelledby="l1" id="whereSeg">
+              <button data-where="fl" aria-pressed="true">Tampa, FL</button>
+              <button data-where="la" aria-pressed="false">Los Angeles</button>
+              <button data-where="out" aria-pressed="false">Sacramento, CA</button>
+            </div>
+          </div>
+          <div>
+            <span class="ctrl-label" id="l2">Location option</span>
+            <div class="seg" role="group" aria-labelledby="l2" id="optSeg">
+              <button data-opt="presence" aria-pressed="true">Presence</button>
+              <button data-opt="interest" aria-pressed="false">Presence or interest</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <input id="query" type="text" value="sell inherited house st petersburg" aria-label="Search query" spellcheck="false">
+          <button class="btn" id="run">Route it</button>
+        </div>
+
+        <div class="presets" id="presets">
+          <button class="chip" data-q="sell my house fast tampa" data-w="fl">Maria · local, distressed</button>
+          <button class="chip" data-q="sell inherited house st petersburg" data-w="out">David · out-of-state heir</button>
+          <button class="chip" data-q="sell my house fast" data-w="out">Sacramento woman · not ours</button>
+          <button class="chip" data-q="sell inherited house dallas" data-w="out">Wrong market</button>
+          <button class="chip" data-q="how much is my house worth pinellas" data-w="out">Curiosity only</button>
+          <button class="chip" data-q="probate attorney tampa cost" data-w="fl">Wants a lawyer</button>
+        </div>
+
+        <div class="flow" id="flow"></div>
+        <div class="verdict" id="verdict" aria-live="polite">
+          <div class="verdict-head" id="vhead">Awaiting query</div>
+          <p id="vtext">Hit “Route it” to see where this search lands.</p>
+        </div>
+
+      </div>
+    </div>
+    <p style="font-size:14px;color:var(--ink-soft);margin-top:14px">Flip <strong>Location option</strong> to “Presence or interest” and run the Sacramento woman again. That one dropdown is where most local accounts quietly bleed.</p>
+  </div>
+</section>
+
+<!-- ============ THE FIX ============ -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Exhibit B — Why it works</div>
+    <h2>The word does the filtering, not the setting</h2>
+    <p>You want a man in California who owns a house in Pinellas. He is not in Florida, so you cannot just target Florida. But if you target California, you are advertising to 39 million people, almost all of whom want to sell a California house you do not buy.</p>
+    <p><strong>So stop using location settings to find him. Use his words instead.</strong> Nobody in California types “Pinellas” by accident. If he types it, he has a Pinellas house. That word is a better filter than any setting Google will sell you.</p>
+
+    <div class="cols">
+      <div class="col">
+        <h4>Filter by setting</h4>
+        <dl>
+          <dt>How it works</dt><dd>Only show ads to people standing in Florida</dd>
+          <dt>Good for</dt><dd>Local sellers who live in the house</dd>
+          <dt>Example</dt><dd><span class="q">sell my house fast</span></dd>
+          <dt>Weakness</dt><dd>You never reach absentee owners</dd>
+        </dl>
+      </div>
+      <div class="col">
+        <h4>Filter by keyword</h4>
+        <dl>
+          <dt>How it works</dt><dd>Show ads anywhere — but only if they type a place name from your markets</dd>
+          <dt>Good for</dt><dd>Out-of-state owners and heirs</dd>
+          <dt>Example</dt><dd><span class="q">sell inherited house pinellas county</span></dd>
+          <dt>Weakness</dt><dd>None — the keyword is the wall</dd>
+        </dl>
+      </div>
+    </div>
+    <p>That is the whole Geo-Intent Split. Two filters, two campaigns, never mixed.</p>
+  </div>
+</section>
+
+<!-- ============ PRESENCE ============ -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Exhibit C — One dropdown</div>
+    <h2>Presence vs. Presence or interest</h2>
+    <p>Buried under Settings → Location options. It is the most expensive setting in a local account.</p>
+
+    <h3>“Presence” — people physically in the location</h3>
+    <p>Google shows your ad only to people who are actually there, or regularly there. Tight. Predictable. Auditable.</p>
+
+    <h3>“Presence or interest” — people there, <em>or</em> people who seem interested in it</h3>
+    <p>Google adds anyone it believes has an interest in the area, based on past searches, sites visited, and signals it does not show you. <strong>This is the default.</strong> Most wasted budget in local accounts comes from someone leaving it on the default and never looking.</p>
+
+    <h3>The honest complication</h3>
+    <p>“Interest” is <em>exactly</em> how you would reach an absentee owner. A Californian browsing Florida property looks “interested in Florida” to Google. So it is tempting to target Florida on “presence or interest” and call the job done.</p>
+    <p><strong>Why I would not build the account that way:</strong> you cannot see or control what Google counts as interest. It might mean he owns property in Tampa. It might mean he watched a Rays game and browsed Clearwater hotels last March. You cannot audit it, you cannot exclude it, and you cannot explain the spend to anyone. The keyword method gets you the same reach behind a wall you can actually see.</p>
+
+    <table>
+      <thead><tr><th>Campaign</th><th>Location setting</th><th>Location option</th></tr></thead>
+      <tbody>
+        <tr><td>Local — Florida</td><td>Hillsborough + Pinellas</td><td>Presence</td></tr>
+        <tr><td>Local — Los Angeles</td><td>LA County</td><td>Presence</td></tr>
+        <tr><td>Absentee / Heirs</td><td>United States</td><td>Presence</td></tr>
+        <tr><td>Probate testing</td><td>United States</td><td>Presence</td></tr>
+      </tbody>
+    </table>
+    <p>Note row three. The absentee campaign targets the whole country — which sounds reckless until you remember every keyword in it must contain one of your place names. The keyword is doing the job the setting would have done badly.</p>
+  </div>
+</section>
+
+<!-- ============ CAMPAIGNS ============ -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Exhibit D — The build</div>
+    <h2>Four campaigns, $7,000</h2>
+    <p class="lead">Few campaigns, deliberately fed. Smart Bidding needs roughly 15–30 conversions a month per campaign to stabilise — a campaign per county starves all of them.</p>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card-head"><span class="card-name">1 · Local Sellers, Florida</span><span class="card-budget">$3,500</span></div>
+        <div class="card-body"><dl>
+          <dt>Location</dt><dd>Hillsborough + Pinellas · <strong>Presence</strong></dd>
+          <dt>Match types</dt><dd>Exact + Phrase</dd>
+          <dt>Bidding</dt><dd>Max Conversions → Target CPA at ~30 conv.</dd>
+          <dt>Keywords</dt><dd class="kw">[sell my house fast]<br>[cash offer for my house]<br>"sell house as is"<br>"stop foreclosure"</dd>
+        </dl></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="card-name">2 · Local Sellers, LA</span><span class="card-budget">$1,750</span></div>
+        <div class="card-body"><dl>
+          <dt>Location</dt><dd>LA County · <strong>Presence</strong></dd>
+          <dt>Match types</dt><dd>Exact + Phrase</dd>
+          <dt>Why separate</dt><dd>Different prices, different competition. Sharing a budget lets one city quietly eat the other.</dd>
+          <dt>Keywords</dt><dd class="kw">[sell my house fast los angeles]<br>"cash home buyer la"</dd>
+        </dl></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head absentee"><span class="card-name">3 · Absentee Owners &amp; Heirs</span><span class="card-budget">$1,400</span></div>
+        <div class="card-body"><dl>
+          <dt>Location</dt><dd>United States · <strong>Presence</strong></dd>
+          <dt>Match types</dt><dd>Exact + Phrase only. Never Broad.</dd>
+          <dt>The rule</dt><dd><strong>Every keyword must contain one of your place names.</strong> No place name, no ad.</dd>
+          <dt>Keywords</dt><dd class="kw">[sell inherited house pinellas county]<br>[probate house sale tampa]<br>"inherited house st petersburg"<br>"sell my rental property clearwater"</dd>
+        </dl></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="card-name">4 · Probate Term Testing</span><span class="card-budget">$350</span></div>
+        <div class="card-body"><dl>
+          <dt>Purpose</dt><dd>Unproven probate and inheritance phrasing</dd>
+          <dt>Why separate</dt><dd>A failed test never touches the money that is working.</dd>
+          <dt>Cap</dt><dd>5% of spend. Graduates to Campaign 3 or dies.</dd>
+        </dl></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PEOPLE ============ -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Exhibit E — Who actually shows up</div>
+    <h2>Two people, two machines</h2>
+
+    <div class="persona">
+      <div class="persona-name">Maria — Tampa · Campaign 1</div>
+      <p>Her husband died four months ago. She is two payments behind and the roof leaks. It is 11pm and she is on her phone in bed.</p>
+      <p class="typed">sell my house fast tampa</p>
+      <p>She is standing in Hillsborough, so <strong>Presence</strong> lets her in. She taps the ad, lands on the Tampa page, hits call. CallRail rings your team. They answer in under five minutes and she is stunned a human picked up.</p>
+      <p><strong>Why she converts:</strong> speed and certainty. No realtor, no showings, no repairs. Cash offer in 24 hours.</p>
+    </div>
+
+    <div class="persona">
+      <div class="persona-name">David — Sacramento · Campaign 3</div>
+      <p>His mother died in March and left him her house in St. Petersburg. He has been there twice in twenty years. It sits empty while he pays taxes and insurance, and the probate paperwork is still crawling through a Florida court.</p>
+      <p class="typed">sell inherited house st petersburg</p>
+      <p>He is standing in California. A Florida-targeted campaign never reaches him. But Campaign 3 targets the whole country — and he typed “st petersburg,” which is the wall. He is in.</p>
+      <p><strong>Meanwhile:</strong> a woman in Sacramento searching <span class="q">sell my house fast</span> gets nothing from us. No place name, no ad, no spend. That is the money you are not burning.</p>
+      <p><strong>Why he converts:</strong> he does not want speed — he wants the problem gone without flying to Florida. Remote closing, no travel, we handle the court process, one point of contact.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NEGATIVES ============ -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Exhibit F — The wall</div>
+    <h2>Negative keywords</h2>
+    <p>Negatives tell Google when <em>not</em> to show your ad. On Campaign 3 this list is the difference between a working account and a fire.</p>
+
+    <h3>Geographic negatives</h3>
+    <p>A shared list of every major city and state that is not your market — <span class="mono">dallas, houston, phoenix, atlanta, chicago, denver, vegas, texas, ohio, georgia, miami, orlando</span> — built once, applied across the campaign, extended every week. Note <span class="mono">orlando</span> and <span class="mono">miami</span> in there: Florida, but not your Florida.</p>
+
+    <h3>Intent negatives</h3>
+    <table>
+      <thead><tr><th>Block</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>for rent, rental, lease</td><td>They are not selling</td></tr>
+        <tr><td>how much is my house worth</td><td>Curiosity, not intent</td></tr>
+        <tr><td>zillow, redfin, realtor</td><td>Shopping other services</td></tr>
+        <tr><td>free, cheap, calculator</td><td>Tyre-kickers</td></tr>
+        <tr><td>jobs, salary, career</td><td>Job hunters</td></tr>
+        <tr><td>attorney, lawyer, cost of probate</td><td>Wants legal advice, not an offer</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Reviewed weekly, non-negotiable.</strong> In the first six weeks I touch it every couple of days. This list is the most valuable asset in the account and it is never finished.</p>
+
+    <h3>Where I have done exactly this</h3>
+    <p>I run an Australian automotive account where two services are each legally valid in only one state — one Queensland-only, the other New South Wales-only. Selling one to the wrong state is impossible, so the entire job is keeping the wrong state’s traffic out. One of those terms collides with employment searches and generic vehicle-registration noise, and carving it out cleanly is the same work described above.</p>
+    <p>Same muscle, pointed the other way: <strong>that account keeps outsiders out. Yours reaches outsiders, precisely.</strong></p>
+  </div>
+</section>
+
+<!-- ============ TRACKING ============ -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Exhibit G — Tracking</div>
+    <h2>How a click becomes a provable deal</h2>
+    <p class="lead">You called flawless tracking a hard requirement. On a bonus-based deal it is also how I get paid correctly — so my incentive is identical to yours.</p>
+
+    <div class="track">
+      <div class="track-row"><div class="track-num">A1</div><div class="track-cell"><b>Create a tracking pool in CallRail</b><span>Not one number — a pool. Each visitor gets their own, so a call traces back to the exact click and keyword.</span></div></div>
+      <div class="track-row"><div class="track-num">A2</div><div class="track-cell"><b>Turn on Dynamic Number Insertion</b><span>CallRail script on the landing pages. The number swaps automatically per visitor.</span></div></div>
+      <div class="track-row"><div class="track-num">A3</div><div class="track-cell"><b>Separate pool for paid traffic</b><span>So Google Ads calls never get confused with organic, direct, or mailers.</span></div></div>
+      <div class="track-row"><div class="track-num">A4</div><div class="track-cell"><b>Connect CallRail to Google Ads</b><span>Native integration. Calls flow back as conversions automatically.</span></div></div>
+      <div class="track-row"><div class="track-num">A5</div><div class="track-cell"><b>Qualified call length: 60–90 seconds</b><span>Shorter is a misdial or a solicitor. Count every ring and Google optimises toward wrong numbers.</span></div></div>
+
+      <div class="track-row gclid"><div class="track-num">B6</div><div class="track-cell"><b>Add a hidden <span class="mono">gclid</span> field to every form<span class="pill">THE PAYCHECK</span></b><span>When someone clicks a Google ad, Google appends a hidden code — the GCLID — to the URL. It is the fingerprint of that exact click.</span></div></div>
+      <div class="track-row gclid"><div class="track-num">B7</div><div class="track-cell"><b>Script reads GCLID from URL → hidden field → cookie</b><span>The cookie matters: if he browses three pages before filling the form, we still have it.</span></div></div>
+      <div class="track-row gclid"><div class="track-num">B8</div><div class="track-cell"><b>Map it into the CRM</b><span>Every lead record carries a GCLID. CallRail passes it through the same way for phone leads. <strong>Skip this and a $55K deal closes with no way to trace it back to the campaign.</strong></span></div></div>
+
+      <div class="track-row"><div class="track-num">C9</div><div class="track-cell"><b>Two conversion actions: Contract Signed, Closed</b><span>A form fill is a lead, not a deal. If Google only knows leads, it optimises for cheap leads — and cheap leads are usually bad ones.</span></div></div>
+      <div class="track-row"><div class="track-num">C10</div><div class="track-cell"><b>Push status changes back with the stored GCLID</b><span>Timestamp and deal value included. CRM integration if it supports it, otherwise a scheduled Google Sheet upload — works fine, takes minutes a week.</span></div></div>
+      <div class="track-row"><div class="track-num">C11</div><div class="track-cell"><b>At ~30 Contract conversions, switch bidding to deals</b><span>This is where cost per <em>deal</em> starts dropping — the only number that matters to either of us.</span></div></div>
+    </div>
+
+    <p style="margin-top:20px"><strong>This mirrors how you already pay.</strong> Contract milestone and closing milestone, because probate courts are slow. Tracking Contract and Closed separately means the account is measured the same way you cut the cheque.</p>
+
+    <h3>Two questions before I can finish the spec</h3>
+    <p>What builds and serves the dynamic local landing pages? And which CRM holds the deal record — can it store a custom GCLID field and export status changes? The UTM schema falls out of those two answers.</p>
+  </div>
+</section>
+
+<!-- ============ ASKS ============ -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Exhibit H — What I need</div>
+    <h2>Five answers</h2>
+    <ol class="asks">
+      <li>How is a closed deal traced back to a Google Ads lead today? If the answer is “we ask them,” that is what the GCLID work fixes.</li>
+      <li>How is “net profit” defined for the Whale Clause — sale price minus purchase, rehab, holding and closing costs? Who calculates it?</li>
+      <li>Historical leads-to-deal rate. How many leads does your team close per 100? That number tells us both whether $7,000/month is under- or over-funded.</li>
+      <li>Admin access to Google Ads and CallRail. I cannot be accountable for architecture I cannot inspect.</li>
+      <li>Are the dynamic local landing pages already built and live, or is that part of this scope?</li>
+    </ol>
+
+    <div class="note">
+      <p><em>A $600 base against $7,000 in managed spend, plus building the tracking, sits below normal management economics. I am not raising it as an objection — the upside is real and I would rather earn than invoice. But it only works for both of us if the tracing questions above have clean answers. If a deal I sourced can be traced and paid, this is a good deal for me. If it cannot, no base fee makes it one. Better settled before we start than after deal #1.</em></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Sham (Shamsher R.) — Google Ads / Paid Acquisition
+    <div class="fine">Client account data referenced here is anonymised; identifying details available on request with client consent.</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var FL = ['pinellas','hillsborough','tampa','st petersburg','st pete','saint petersburg','clearwater','largo','brandon','riverview','plant city','dunedin','palm harbor'];
+  var LA = ['los angeles',' la ','la county','long beach','pasadena','glendale','torrance','inglewood','compton'];
+  var BADGEO = ['dallas','houston','phoenix','atlanta','chicago','denver','vegas','texas','ohio','georgia','miami','orlando','jacksonville','seattle','portland','boston','detroit','memphis','nashville','sacramento','fresno','san diego','new york'];
+  var BADINTENT = [
+    {k:'for rent',w:'they are not selling'},{k:'rental',w:'they are not selling'},{k:'lease',w:'they are not selling'},
+    {k:'worth',w:'curiosity, not intent'},{k:'value of my home',w:'curiosity, not intent'},
+    {k:'zillow',w:'shopping other services'},{k:'redfin',w:'shopping other services'},{k:'realtor',w:'shopping other services'},
+    {k:'free',w:'tyre-kickers'},{k:'cheap',w:'tyre-kickers'},{k:'calculator',w:'tyre-kickers'},
+    {k:'jobs',w:'job hunters'},{k:'salary',w:'job hunters'},{k:'career',w:'job hunters'},
+    {k:'attorney',w:'wants legal advice, not an offer'},{k:'lawyer',w:'wants legal advice, not an offer'}
+  ];
+  var ABSENTEE = ['inherited','inherit','probate','heir','estate','out of state','rental property','absentee'];
+  var SELLER = ['sell','selling','cash offer','cash buyer','foreclosure','as is','as-is','buy my house','buy my home'];
+
+  var where = 'fl', opt = 'presence';
+  var flow = document.getElementById('flow');
+  var vhead = document.getElementById('vhead');
+  var vtext = document.getElementById('vtext');
+  var verdict = document.getElementById('verdict');
+  var burn = document.getElementById('burn');
+  var input = document.getElementById('query');
+
+  function hit(q, arr){ for(var i=0;i<arr.length;i++){ if(q.indexOf(arr[i])>-1) return arr[i]; } return null; }
+  function hitObj(q, arr){ for(var i=0;i<arr.length;i++){ if(q.indexOf(arr[i].k)>-1) return arr[i]; } return null; }
+
+  function analyse(raw){
+    var q = ' ' + raw.toLowerCase().trim().replace(/\s+/g,' ') + ' ';
+    var steps = [];
+
+    var bi = hitObj(q, BADINTENT);
+    if(bi){
+      steps.push({tag:'Blocked', s:'fail', t:'Intent negative matched <b>“'+bi.k+'”</b> — '+bi.w+'. No ad. No spend.'});
+      return {steps:steps, res:'block', why:'Negative keyword caught it before the auction. This search costs you nothing.'};
+    }
+    steps.push({tag:'Step 1', s:'pass', t:'No intent negatives. Passes the first wall.'});
+
+    var flTok = hit(q, FL), laTok = hit(q, LA);
+    var bg = hit(q, BADGEO);
+    if(bg && !flTok && !laTok){
+      steps.push({tag:'Blocked', s:'fail', t:'Geographic negative matched <b>“'+bg+'”</b> — not one of your markets. No ad.'});
+      return {steps:steps, res:'block', why:'Someone else’s market. Your negative geo list caught it. This is the list I touch every week.'};
+    }
+    steps.push({tag:'Step 2', s:'pass', t:'No wrong-market place names.'});
+
+    var mkt = flTok ? 'FL' : (laTok ? 'LA' : null);
+    if(mkt){
+      steps.push({tag:'Step 3', s:'pass', t:'Contains a market place name — <b>“'+(flTok||laTok).trim()+'”</b>. Campaign 3 is eligible.'});
+    } else {
+      steps.push({tag:'Step 3', s:'lit', t:'No market place name. Campaign 3 cannot serve this — the keyword wall holds.'});
+    }
+
+    var sell = hit(q, SELLER);
+    var abs = hit(q, ABSENTEE);
+    var inFL = where === 'fl', inLA = where === 'la';
+    var caught = [];
+
+    if(sell && inFL) caught.push('Campaign 1 — Local Sellers, Florida');
+    if(sell && inLA) caught.push('Campaign 2 — Local Sellers, LA');
+    if(mkt && sell) caught.push('Campaign 3 — Absentee Owners & Heirs');
+
+    if(where === 'out'){
+      steps.push({tag:'Step 4', s: mkt ? 'pass':'lit', t:'Searcher is in Sacramento. <b>Presence</b> means Campaigns 1 and 2 cannot reach them' + (mkt ? ' — but the place name lets Campaign 3 through.' : '.')});
+    } else {
+      steps.push({tag:'Step 4', s:'pass', t:'Searcher is physically in your market. <b>Presence</b> lets the local campaign serve.'});
+    }
+
+    if(!sell){
+      steps.push({tag:'No match', s:'lit', t:'No seller intent in the query. Nothing bids.'});
+      return {steps:steps, res:'none', why:'No seller intent, no ad. Not every search is a lead.'};
+    }
+
+    if(caught.length === 0){
+      if(opt === 'interest' && !mkt){
+        steps.push({tag:'Leak', s:'fail', t:'<b>Presence or interest</b> is on. Google thinks this person is “interested in” your market and serves the ad anyway.'});
+        return {steps:steps, res:'leak', why:'This is the leak. She has no Pinellas house and never typed a Florida word — but Google guessed she was interested and you just paid for the click. On Presence, this search costs you nothing. Multiply by thousands.'};
+      }
+      steps.push({tag:'No serve', s:'lit', t:'No campaign is eligible. No ad shown.'});
+      return {steps:steps, res:'none', why:'Nobody bids. She never typed a market word and she is not standing in your market. This is the money you are not burning.'};
+    }
+
+    steps.push({tag:'Served', s:'pass', t:'Caught by <b>' + caught[0] + '</b>' + (caught.length>1 ? ' (also eligible: '+(caught.length-1)+' other)' : '') + '.'});
+    var why = abs
+      ? 'An owner who is not in the house. Ad copy leads with remote closing, no travel, we handle the court process.'
+      : 'A local seller under pressure. Ad copy leads with speed — no repairs, no fees, no showings, cash offer in 24 hours.';
+    return {steps:steps, res:'serve', why:why, camp:caught[0]};
+  }
+
+  function render(r){
+    flow.innerHTML = '';
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    r.steps.forEach(function(st, i){
+      if(i>0){ var c=document.createElement('div'); c.className='conn'; flow.appendChild(c);
+        setTimeout(function(){ c.classList.add('lit'); }, reduce?0:i*220-90); }
+      var n = document.createElement('div');
+      n.className = 'node';
+      n.innerHTML = '<span class="node-tag">'+st.tag+'</span><span class="node-text">'+st.t+'</span>';
+      flow.appendChild(n);
+      setTimeout(function(){ n.classList.add('lit'); if(st.s!=='lit') n.classList.add(st.s); }, reduce?0:i*220);
+    });
+
+    var delay = reduce ? 0 : r.steps.length*220;
+    setTimeout(function(){
+      verdict.className = 'verdict';
+      if(r.res==='serve'){ verdict.classList.add('pass'); vhead.textContent='Ad served — good lead'; }
+      else if(r.res==='block'){ verdict.classList.add('pass'); vhead.textContent='Blocked — working as designed'; }
+      else if(r.res==='leak'){ verdict.classList.add('fail'); vhead.textContent='Ad served — budget burning'; }
+      else { verdict.classList.add('pass'); vhead.textContent='No ad served — nothing spent'; }
+      vtext.innerHTML = r.why;
+      burn.classList.toggle('on', r.res==='leak');
+    }, delay);
+  }
+
+  function run(){ render(analyse(input.value || '')); }
+
+  document.getElementById('run').addEventListener('click', run);
+  input.addEventListener('keydown', function(e){ if(e.key==='Enter') run(); });
+
+  document.getElementById('whereSeg').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    where = b.dataset.where;
+    [].forEach.call(this.querySelectorAll('button'), function(x){ x.setAttribute('aria-pressed', x===b); });
+    run();
+  });
+  var optSeg = document.getElementById('optSeg');
+  optSeg.addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    opt = b.dataset.opt;
+    optSeg.classList.toggle('warn', opt==='interest');
+    [].forEach.call(this.querySelectorAll('button'), function(x){ x.setAttribute('aria-pressed', x===b); });
+    run();
+  });
+  document.getElementById('presets').addEventListener('click', function(e){
+    var b = e.target.closest('.chip'); if(!b) return;
+    input.value = b.dataset.q;
+    where = b.dataset.w;
+    [].forEach.call(document.querySelectorAll('#whereSeg button'), function(x){ x.setAttribute('aria-pressed', x.dataset.where===where); });
+    run();
+  });
+
+  run();
+})();
+</script>
+</body>
+</html>
